@@ -6,7 +6,7 @@ tags:
 ---
 
 ## Overview
-This Bill of Materials documents Team BAMF's light sensor module, with all the necessary parts (with suppliers and datasheets) per prototype unit. This serves as documentation to the necessary parts that make up the subsystem, so it can be referred to and replicated.
+This Bill of Materials documents Team MonCo's light sensor and light shade modules, with all the necessary parts (with suppliers and datasheets) per prototype unit. This serves as documentation to the necessary parts that make up the subsystem, so it can be referred to and replicated.
 
 Some important notes: The unit quantity is how many of the component in the individual module, the unit cost is how much each individual component costs, and the total prototype cost is how much a it would cost to complete a prototype with the parts. # Ordered is extra parts for breadbaording and replacements if need be, not how many are necessary.
 
@@ -25,7 +25,7 @@ Note: Setting it up as a table is nice because it is completely viewable without
 
 ## Bill of Materials
 ![](BOM.png){style width: "2000"}
-**Figure 2:** Team BAMF Light Sensor Bill of Materials
+**Figure 2:** Team MonCo Light Sensor Bill of Materials
 
 ## Resources
 The BOM as a PDF download is available [*here*](BOM.pdf), and a Microsoft Excel Sheet [*here*](BOM.xlsx).
