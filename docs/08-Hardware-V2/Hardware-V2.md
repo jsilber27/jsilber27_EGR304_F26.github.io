@@ -1,0 +1,11 @@
+---
+title: Hardware V2
+---
+
+## Overview
+
+Overall, most of the selected hardware selected was sufficient for the completion of the design. However, there are some improvements that could be made for the future to make the system more robust.
+
+The number 1 problem with the design was the inconsistency from the photodiode in the resistance and therefore voltage it supplied in light vs dark conditions. Part of this is because of the tolerances in manufacturing, but also due to the different lighting conditions in each environment. A dark light under the tabletop power supplies is different than a dark light while on the tables, for example. This specific instance made it pariticularly hard to transition from testing the device with a multimeter to generate the correct output to showcasing it in a different area. In the real world, this inconsistency would cause many user errors and would need to be tuned often. For the scope of this assignment, a phototransistor would generally be preferable due to its higher consistency and easier calibration. In the real world, a light sensor IC would be preferable because it doesn't have degradation drift nearly as much, is tuned on the analog front-end, and has built in ADC; this makes it quite the compelling choice for consistency and system reliability.
+
+The other major change would likely be increasing the supplied amperage for the 12V rail so a wider selection of motors could be considered, as it was a struggle to find 12V motors with a stall current under 750mA because most are around 1A. If the wall adapter supplied 3A, the stall current maximum increases to 1.25A and opens a wider range of components for consideration. The drawback to generating more current is that there is more power dissipated across the components, so voltage regulators, passive components, and ICs must be appropriately derated and might have to be affixed with heat-sinks or other thermal wicking attachments to provide system safety and stability. Careful consideration of these components would make the design more adaptable in terms of current-drawing devices, but the careful choosing of thermal derated parts would have to be done precisely otherwise the whole system is likely to degrade.
