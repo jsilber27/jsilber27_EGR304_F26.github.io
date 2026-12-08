@@ -18,7 +18,7 @@ The Block Diagram shows the critical wiring of components to the microcontroller
 
 ## Block Diagram
 
-![Indivial Block diagram ](EGR304_Block_Diagram.png)
+![Indivial Block diagram ](BlockDiagram.png)
 **Figure 1:** Team MonCo Light Sensor Block Diagram
 
 **draw.io source files:**
