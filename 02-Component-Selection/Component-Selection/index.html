@@ -643,6 +643,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#motor-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motor Driver
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1038,6 +1047,15 @@
   <a href="#power" class="md-nav__link">
     <span class="md-ellipsis">
       Power
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motor-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motor Driver
     </span>
   </a>
   
@@ -1459,6 +1477,102 @@
 </ol>
 <p><strong>Choice:</strong> MEAN WELL NGE30U12-P1J wall adapter</p>
 <p><strong>Rationale:</strong> The MEAN WELL NGE30U12-P1J wall adapter is the best choice for our plant monitor because it provides a stable, regulated 12 V DC supply with sufficient current capacity to power the microcontroller, light sensor, and other system components. This is particularly important because the monitor needs consistent power to collect light measurements and compare them against thresholds based on the plant's lighting requirements. Unlike battery-powered alternatives, the wall adapter does not require periodic battery replacement or recharging, making it reliable for continuous indoor operation. It also requires much simpler circuitry compared to the solar cells to connect to the PCB, as well as less components.</p>
+<h2 id="motor-driver">Motor Driver</h2>
+<p><strong>H-Bridge</strong></p>
+<ol>
+<li>
+<p>Adafruit 4489 Motor Driver</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../4489.png" data-desc-position="bottom"><img alt="" src="../4489.png"></a></p>
+<ul>
+<li>$1.50/each</li>
+<li><a href="https://www.digikey.com/en/products/detail/adafruit-industries-llc/4489/11594498">4489</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Through-hole package is easy to solder</td>
+<td>Limited to 800 mA continuous current</td>
+</tr>
+<tr>
+<td>Small PCB footprint</td>
+<td>The 1.5 A peak rating only applies to short bursts</td>
+</tr>
+<tr>
+<td>Built-in diodes protect against motor voltage spikes</td>
+<td>Maximum supply voltage is 12 V</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>SY21634FCC H-Bridge</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../SY21634FCC.png" data-desc-position="bottom"><img alt="" src="../SY21634FCC.png"></a></p>
+<ul>
+<li>$1.29/each</li>
+<li><a href="https://www.digikey.com/en/products/detail/silergy-technology/SY21634FCC/27621427">SY21634FCC</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supports up to 3.6 A of drive current</td>
+<td>Requires a supply of at least 5 V</td>
+</tr>
+<tr>
+<td>Supports PWM motor speed control</td>
+<td>Surface-mount package is harder to solder</td>
+</tr>
+<tr>
+<td>Includes overcurrent and overheating protection</td>
+<td>Running at higher currents requires more attention to PCB heat dissipatione</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>SY21611FHC H-Bridge</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../SY21611FHC.png" data-desc-position="bottom"><img alt="" src="../SY21611FHC.png"></a></p>
+<ul>
+<li>$1.06/each</li>
+<li><a href="https://www.digikey.com/en/products/detail/silergy-technology/SY21611FHC/27621360">SY21611FHC</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can drive two DC motors or one stepper motor</td>
+<td>Limited to 800 mA RMS per bridge</td>
+</tr>
+<tr>
+<td>Operates from 2.5 V to 16 V</td>
+<td>Surface-mount package is harder to hand-solder</td>
+</tr>
+<tr>
+<td>Includes short-circuit and overheating protection</td>
+<td>The second bridge would go unused in our design</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<p><strong>Choice:</strong> Adafruit 4489 Motor Driver</p>
+<p><strong>Rationale:</strong> The Adafruit 4489 is the best choice for our plant monitor because we only need one motor to open and close the shade. Its through-hole package made it easier to solder onto the final PCB. The SY21634FCC can drive a higher-current motor, and the SY21611FHC can drive a second motor, but these are unnecessary additions. As long as our shade motor stays within the Adafruit driver’s current limits during operation, startup, and a stall, the Adafruit part is the simplest fit.</p>
 
 
 
