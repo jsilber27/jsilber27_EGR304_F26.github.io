@@ -2,6 +2,10 @@
 title: Component Selection
 ---
 
+### Component Summary Table
+![Summary Table](ComponentTable.png)
+
+
 ### Sensor
 **Light Sensor**
 
