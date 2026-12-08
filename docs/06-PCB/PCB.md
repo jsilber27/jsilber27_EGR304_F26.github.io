@@ -7,8 +7,13 @@ title: PCB
 This PCB is designed to support the schematic section of this datasheet, along with the Gerber files.
 
 ![PCB top](JS_Subsystem_PCB_Top.png)
+![PCB-top](PCBTop.jpg)
+![PCB--top](PCBpopTop.jpg)
 ![PCB bottom](JS_Subsystem_PCB_bottom.png)
-**Figure 6:** Team BAMF Light Sensor PCB.
+![PCB-bot](PCBBot.jpg)
+![PCB bot](PCBpopBot.jpg)
+
+**Figure 6:** Team MonCo Light Sensor PCB.
 
 
 ## Resources
