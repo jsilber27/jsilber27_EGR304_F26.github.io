@@ -237,3 +237,50 @@ title: Component Selection
 **Choice:** Adafruit 4489 Motor Driver
 
 **Rationale:** The Adafruit 4489 is the best choice for our plant monitor because we only need one motor to open and close the shade. Its through-hole package made it easier to solder onto the final PCB. The SY21634FCC can drive a higher-current motor, and the SY21611FHC can drive a second motor, but these are unnecessary additions. As long as our shade motor stays within the Adafruit driver’s current limits during operation, startup, and a stall, the Adafruit part is the simplest fit.
+
+### Motor
+**DC Brush Motor**
+
+1. NMB SE18K1ETYC 12V DC Motor
+
+    ![](SE18K1ETYC.png)
+
+    * $10.14/each
+    * [SE18K1ETYC](https://www.digikey.com/en/products/detail/nmb-technologies-corporation/SE18K1ETYC/6021449?s=N4IgjCBcpmAMVQGMoDMCGAbAzgUwDQgD2UA2iACxwDsAnAMwAcIAuoQA4AuUIAypwCcAlgDsA5iAC%2BhMLQBM1RCBSQMOAsTIh6c%2BvVoI2ILj37DxUmbUa0lKtXkIlI5Q9JABaOXaiCArhrO5LaEAKysku7eLiAAtkScRAIRQA)
+
+    | Pros                                      | Cons                                                             |
+    | ----------------------------------------- | ---------------------------------------------------------------- |
+    | Runs on the plant monitor’s 12 V supply                               | Costs $10.14, the most expensive of the three |
+    | DProvides 5 mN·m of rated torque                      | Draws 1,110 mA at startup at 12 V                                      |
+    | Uses a connector for the motor leads | eighs about 32 g, compared with 10 g for the smaller NMB motor |
+
+1. NMB PPN7PA12C1 5V DC Motor
+
+    ![PPN7PA12C1](PPN7PA12C1.png)
+
+
+    * $4.50/each
+    * [PPN7PA12C1](https://www.digikey.com/en/products/detail/nmb-technologies-corporation/PPN7PA12C1/2417079)
+
+    | Pros                                      | Cons                                                             |
+    | ----------------------------------------- | ---------------------------------------------------------------- |
+    | Costs $4.50                               | Draws 957 mA at startup at 5 V |
+    | Small and lightweight at about 10 g                      | Requires a 5 V motor supply                                        |
+    | Has tabs for soldering the motor leads | Provides only 0.49 mN·m of rated torque |
+
+1. Nichibo Taiwan DC-260ST-12300-NR DC 12V
+
+    ![DC-260ST-12300-NR](DC-260ST-12300-NR.png)
+
+    * $1.25/each
+    * [DC-260ST-12300-NR](https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=2310191)
+
+    | Pros                                      | Cons                                                             |
+    | ----------------------------------------- | ---------------------------------------------------------------- |
+    | Costs $1.25, the least expensive of the three                              | he direct-drive motor runs at about 5,900 rpm under rated load, so the shade mechanism may need a reduction to move at the desired speed |
+    | Rated for 12 V, matching the plant monitor’s power supply                      | Jameco lists it as a closeout item, so replacements may be harder to source once stock runs out                                        |
+    | 746mA stall current | Motor is larger and takes up more space |
+
+**Choice:** PDV-P8103 through hole photoresistor
+
+**Rationale:** The Jameco motor is our preferred candidate because it costs $1.25, runs on our existing 12 V supply, and has a 746mA stall current. Both NMB motors exceed the stall current from the power budget, so are immediately ruled out. Additionally, this motor was the only one I could find available and cost-effective that had a small-enough stall current to fit within the design.
