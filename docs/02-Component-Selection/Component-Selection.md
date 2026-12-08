@@ -190,3 +190,50 @@ title: Component Selection
 **Choice:** MEAN WELL NGE30U12-P1J wall adapter
 
 **Rationale:** The MEAN WELL NGE30U12-P1J wall adapter is the best choice for our plant monitor because it provides a stable, regulated 12 V DC supply with sufficient current capacity to power the microcontroller, light sensor, and other system components. This is particularly important because the monitor needs consistent power to collect light measurements and compare them against thresholds based on the plant's lighting requirements. Unlike battery-powered alternatives, the wall adapter does not require periodic battery replacement or recharging, making it reliable for continuous indoor operation. It also requires much simpler circuitry compared to the solar cells to connect to the PCB, as well as less components.
+
+## Motor Driver
+**H-Bridge**
+
+1. Adafruit 4489 Motor Driver
+
+    ![](4489.png)
+
+    * $1.50/each
+    * [4489](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4489/11594498)
+
+    | Pros                                      | Cons                                                             |
+    | ----------------------------------------- | ---------------------------------------------------------------- |
+    | Through-hole package is easy to solder                               | Limited to 800 mA continuous current |
+    | Small PCB footprint          | The 1.5 A peak rating only applies to short bursts                                        |
+    | Built-in diodes protect against motor voltage spikes | Maximum supply voltage is 12 V |
+
+1. SY21634FCC H-Bridge
+
+    ![](SY21634FCC.png)
+
+    * $1.29/each
+    * [SY21634FCC](https://www.digikey.com/en/products/detail/silergy-technology/SY21634FCC/27621427)
+
+    | Pros                                      | Cons                                                             |
+    | ----------------------------------------- | ---------------------------------------------------------------- |
+    | Supports up to 3.6 A of drive current                             | Requires a supply of at least 5 V |
+    | Supports PWM motor speed control                      |  Surface-mount package is harder to solder                                  |
+    | Includes overcurrent and overheating protection | Running at higher currents requires more attention to PCB heat dissipatione |
+
+1. SY21611FHC H-Bridge
+
+    ![](SY21611FHC.png)
+
+    * $1.06/each
+    * [SY21611FHC](https://www.digikey.com/en/products/detail/silergy-technology/SY21611FHC/27621360)
+
+
+    | Pros                                      | Cons                                                             |
+    | ----------------------------------------- | ---------------------------------------------------------------- |
+    | Can drive two DC motors or one stepper motor                               | Limited to 800 mA RMS per bridge |
+    | Operates from 2.5 V to 16 V                      | Surface-mount package is harder to hand-solder                                  |
+    | Includes short-circuit and overheating protection | The second bridge would go unused in our design |
+
+**Choice:** Adafruit 4489 Motor Driver
+
+**Rationale:** The Adafruit 4489 is the best choice for our plant monitor because we only need one motor to open and close the shade. Its through-hole package made it easier to solder onto the final PCB. The SY21634FCC can drive a higher-current motor, and the SY21611FHC can drive a second motor, but these are unnecessary additions. As long as our shade motor stays within the Adafruit driver’s current limits during operation, startup, and a stall, the Adafruit part is the simplest fit.
